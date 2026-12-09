@@ -1,0 +1,33 @@
+.cup-title { font-size: 2.9rem; line-height: 1.25; color: #fff; }
+.paper .cup-title { font-size: 2.3rem; color: var(--deep); }
+.single h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+.cups { border-top: 2px solid var(--ink); }
+.cup { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: .9rem 0; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--ink); }
+.cup:last-child { border-bottom: 0; padding-bottom: 0; }
+.cup b { color: var(--ink); font-family: var(--sign); font-weight: 400; font-size: 1.25rem; line-height: 1.4; }
+.cup span { flex: none; }
+.cup:hover b { text-decoration: underline; text-underline-offset: .2em; }
+textarea.box { font: inherit; line-height: 1.6; resize: vertical; display: block; }
+.paper .note { margin-top: .4rem; }
+
+/* 경기: 운동회처럼 청군과 백군이 마주 선다 */
+.match { max-width: 52rem; margin: 0 auto; text-align: center; }
+.match h1 { font-size: 2.6rem; line-height: 1.25; color: #fff; margin-bottom: 1rem; }
+.sides { display: grid; }
+.side { min-height: 10.5rem; padding: 1.25rem; font-family: var(--sign); font-size: 1.9rem; line-height: 1.3; background: #fff; border: 4px solid var(--pen); border-radius: 20px; box-shadow: 0 7px 0 #D5DCEF, 0 11px 0 var(--pen); transition: translate .08s, box-shadow .08s; }
+.side:first-child { background: var(--ink); color: #fff; box-shadow: 0 7px 0 var(--ink-dark), 0 11px 0 var(--pen); }
+@media (hover: hover) { .side:hover { background: var(--ink-soft); } .side:first-child:hover { background: #2B50DE; } }
+.side.won, .side.won:first-child, .side.won:hover { background: #FF5A4F; color: #fff; translate: 0 7px; box-shadow: 0 0 0 #0000, 0 4px 0 var(--pen); }
+.joint { z-index: 1; place-self: center; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin: -.7rem 0 -1.1rem; border: 4px solid var(--pen); border-radius: 50%; background: #FF5A4F; color: #fff; font-family: var(--sign); font-size: 1.3rem; rotate: -8deg; }
+.joint::after { content: "대"; }
+.row-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.75rem; }
+
+.champ { text-align: center; padding-block: 2rem 3.25rem; }
+.champ h1 { font-family: var(--sign); font-weight: 400; font-size: 2.6rem; line-height: 1.3; color: var(--pen); }
+.trophy { width: 11rem; height: 10rem; margin: .75rem auto; background: url(../assets/art/worldcup.svg) center / contain no-repeat; text-indent: -999em; overflow: hidden; }
+@media (min-width: 700px) {
+  .sides { grid-template-columns: 1fr 2.6rem 1fr; align-items: center; }
+  .side { min-height: 17rem; font-size: 2rem; }
+  .side { font-size: 2.4rem; }
+  .joint { margin: 0 -.5rem; }
+}

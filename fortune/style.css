@@ -1,0 +1,20 @@
+/* 한 장씩 뜯는 달력 */
+.cal { padding-top: 0; text-align: center; }
+.cal-head { margin: 0 -1.25rem; padding: .7rem; background: radial-gradient(circle at 50% 45%, var(--bg) 5px, #0000 5.5px) 0 0 / 40px 18px repeat-x, var(--stamp); color: #fff; font-family: var(--sign); font-size: 1.15rem; padding-top: 1.35rem; }
+.cal-big { font-size: 6.6rem; line-height: 1.1; --w: .035em; color: #FF5A4F; margin-top: .5rem; }
+.cal-big small { font-size: 2rem; margin-left: .35rem; }
+.cal .to { text-align: left; }
+.cal-theme { width: fit-content; margin: .75rem auto 0; padding: 0 .3rem; font-family: var(--sign); font-size: 1.6rem; line-height: 1.4; color: var(--pen); background: linear-gradient(#0000 52%, var(--marker) 0 92%, #0000 0); }
+.cal-line { color: var(--pen); font-size: 1.1rem; margin: .5rem auto 1rem; min-height: 3.4em; max-width: 20rem; }
+.cal-todo { border-top: 1px solid var(--ink); padding-top: .75rem; color: var(--pen); }
+.cal-todo b { color: var(--ink); margin-right: .35rem; }
+.cal.tear { animation: tear .28s ease-out; transform-origin: 50% 0; }
+@keyframes tear { from { transform: rotate(2.5deg) translateY(10px); } to { transform: none; } }
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: .4rem; margin: 1.5rem 0 1rem; }
+.strip button { min-height: 2.75rem; border: 3px solid var(--pen); border-radius: 10px; background: #ffffff80; color: var(--ink); font-family: var(--sign); font-size: 1.15rem; }
+.strip .seen { background: #fff; }
+.strip [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.fortune { display: grid; gap: 2.5rem; }
+.cal-side .paper { max-width: none; }
+.fortune h1 { font-size: 1.9rem; line-height: 1.4; margin-bottom: .4rem; }
+@media (min-width: 800px) { .fortune { grid-template-columns: 24rem 1fr; gap: 3.5rem; align-items: start; } }

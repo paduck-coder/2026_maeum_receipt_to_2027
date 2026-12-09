@@ -1,0 +1,42 @@
+/* 간판, 차양, 선반 순서로 내려온다 */
+[data-page="home"] { --bg: #fff; --pattern: linear-gradient(#0000, #0000); }
+[data-page="home"] main { max-width: none; padding: 0 0 3rem; overflow-x: clip; }
+.shop { position: relative; z-index: 1; background: radial-gradient(circle, #ffffff1f 2px, #0000 2.5px) 0 0 / 22px 22px, var(--ink); color: #fff; text-align: center; padding: 2.25rem 0 1.5rem; }
+/* 스티커를 한 글자씩 붙인 간판: 흰 테두리 바깥에 짙은 테두리를 한 번 더 */
+.shop h1 { line-height: 0; padding: 0 1rem; }
+.shop h1 svg { width: 100%; max-width: 50rem; }
+.shop h1 text { font-family: var(--sign); font-size: 118px; text-anchor: middle; stroke-linejoin: round; }
+.edge { fill: var(--pen); stroke: var(--pen); stroke-width: 27px; }
+.rim { fill: #fff; stroke: #fff; stroke-width: 16px; }
+.shop p { margin: 1rem auto 0; padding: 0 1.25rem; max-width: 46rem; font-weight: 500; }
+.shop .awning { --s: 48px; }
+.shelf { list-style: none; padding: 0; display: grid; }
+.shelf li { background: var(--pattern), var(--bg); border-bottom: 14px solid var(--deep); box-shadow: inset 0 -3px 0 var(--pen), 0 3px 0 var(--pen); position: relative; }
+.shelf li:first-child { padding-top: 2.25rem; }
+.shelf a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; height: 100%; max-width: 64rem; margin: 0 auto; padding: 1.1rem 1rem 0 1.25rem; color: var(--pen); text-decoration: none; }
+.shelf a:focus-visible { outline-offset: -6px; }
+.label { padding-bottom: 1.1rem; }
+.label b {
+  display: block; font-family: var(--sign); font-weight: 400; font-size: 1.75rem; line-height: 1.25; color: #fff; --w: 2.5px;
+  text-shadow: calc(var(--w) * 1.000) calc(var(--w) * 0.000) 0 var(--pen), calc(var(--w) * 0.924) calc(var(--w) * 0.383) 0 var(--pen), calc(var(--w) * 0.707) calc(var(--w) * 0.707) 0 var(--pen), calc(var(--w) * 0.383) calc(var(--w) * 0.924) 0 var(--pen), calc(var(--w) * 0.000) calc(var(--w) * 1.000) 0 var(--pen), calc(var(--w) * -0.383) calc(var(--w) * 0.924) 0 var(--pen), calc(var(--w) * -0.707) calc(var(--w) * 0.707) 0 var(--pen), calc(var(--w) * -0.924) calc(var(--w) * 0.383) 0 var(--pen), calc(var(--w) * -1.000) calc(var(--w) * 0.000) 0 var(--pen), calc(var(--w) * -0.924) calc(var(--w) * -0.383) 0 var(--pen), calc(var(--w) * -0.707) calc(var(--w) * -0.707) 0 var(--pen), calc(var(--w) * -0.383) calc(var(--w) * -0.924) 0 var(--pen), calc(var(--w) * -0.000) calc(var(--w) * -1.000) 0 var(--pen), calc(var(--w) * 0.383) calc(var(--w) * -0.924) 0 var(--pen), calc(var(--w) * 0.707) calc(var(--w) * -0.707) 0 var(--pen), calc(var(--w) * 0.924) calc(var(--w) * -0.383) 0 var(--pen), 0 5px 0 var(--pen);
+}
+.label > span { display: inline-block; margin-top: .5rem; font-size: .95rem; line-height: 1.5; font-weight: 500; }
+.shelf img { align-self: end; width: 9.6rem; height: auto; margin-bottom: -2px; transition: translate .16s, rotate .16s; transform-origin: 50% 100%; filter: drop-shadow(0 5px 0 #17193b2e); }
+.shelf a:hover img, .shelf a:focus-visible img { translate: 0 -.6rem; rotate: -3deg; }
+.shop-note { max-width: 64rem; margin: 1.5rem auto 0; padding: 0 1.25rem; font-size: .95rem; text-align: center; text-shadow: none; }
+.shop-note + .shop-note { margin-top: .4rem; }
+.shop-note:empty { display: none; }
+@media (max-width: 350px) { .shelf img { width: 7.4rem; } .label b { font-size: 1.6rem; } }
+@media (min-width: 800px) {
+  .shop { padding-top: 3.25rem; }
+  .shop p { font-size: 1.15rem; }
+  .shelf { grid-template-columns: 1fr 1fr; }
+  .shelf li:first-child { grid-column: 1 / -1; padding-top: 3rem; }
+  .shelf li:nth-child(even)::after { content: ""; position: absolute; inset: 0 -1.5px -14px auto; width: 3px; background: var(--pen); z-index: 1; }
+  .shelf a { padding: 2rem 2.5rem 0; }
+  .shelf img { width: clamp(11rem, 17vw, 15rem); }
+  .shelf li:first-child img { width: 19rem; }
+  .shelf li:first-child b { font-size: 4rem; --w: 4px; }
+  .shelf li:first-child .label > span { font-size: 1.2rem; }
+  .label b { font-size: 2.4rem; --w: 3px; }
+}
